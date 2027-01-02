@@ -19,6 +19,9 @@ Fixes:
 * DefaultDockingPort: restore a maximized dockable that is alone in its port
 * DefaultDockingStrategy: undock a dockable also when a docking listener closes
   its neighbour in undockingStarted
+* PerspectiveManager, DockingPortTracker: save and restore the layout of the
+  window also when a dockable contains a docking port of its own, instead of
+  taking that port for the main one
 * DefaultDockingPort: number duplicate tab titles whatever their case, e.g.
   a second "Editor" tab becomes "Editor1"; only lower-case titles were
   numbered

@@ -646,7 +646,8 @@ public class PerspectiveManager implements LayoutManager {
                 continue;
             }
 
-            rootPort = port;
+            // not the port itself, as it may be inside a dockable
+            rootPort = DockingManager.getRootDockingPort(win);
             break;
         }
         return rootPort;

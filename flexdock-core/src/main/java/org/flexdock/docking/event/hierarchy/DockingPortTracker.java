@@ -147,7 +147,7 @@ public class DockingPortTracker implements HierarchyListener {
             return null;
         }
 
-        return info.getPort(0);
+        return info.getFirstPort();
     }
 
 

@@ -19,12 +19,14 @@
  */
 package org.flexdock.docking.event.hierarchy;
 
+import java.awt.Component;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
 import org.flexdock.docking.DockingPort;
+import org.flexdock.util.DockingUtility;
 import org.flexdock.util.RootWindow;
 
 /**
@@ -103,6 +105,16 @@ public class RootDockingPortInfo {
         return portsById.get(portId);
     }
 
+    synchronized DockingPort getFirstPort() {
+        for(DockingPort port : rootPorts) {
+            // skip ports that the application has put inside a dockable
+            if(DockingUtility.getAncestorDockable(((Component)port).getParent())==null) {
+                return port;
+            }
+        }
+        return null;
+    }
+
     public void setMainPort(String portId) {
         mainPortId = portId;
     }
@@ -110,7 +122,7 @@ public class RootDockingPortInfo {
     public DockingPort getMainPort() {
         DockingPort port = mainPortId==null? null: getPort(mainPortId);
         if(port==null) {
-            port = getPortCount()>0? getPort(0): null;
+            port = getFirstPort();
         }
         return port;
 
